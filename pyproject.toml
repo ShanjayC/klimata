@@ -1,0 +1,42 @@
+[build-system]
+
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "klimata"
+version = "0.1.0"
+description = "Climate data pipline: CRU TS -> S3 -> Athena -> dbt -> Koppen Climate shifts"
+requires-python = ">=3.11"
+
+dependencies = [
+  "boto3 >= 1.34",
+  "requests>=2.31",
+  "xarray>=2024.1",
+  "netCDF4>=1.6",
+  "pyarrow>=15",
+  "pandas>=2.1",
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "moto[s3]>=5", "duckdb>=1.0"]
+orchestration = ["dagster>=1.8", "dagster-webserver>=1.8", "dagster-dbt>=0.24", "dbt-core>=1.10.5", "dbt-athena>=1.9"]
+dashboard =["streamlit>=1.35", "awswrangler>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length =100
+target-version  ="py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+
