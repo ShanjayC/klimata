@@ -238,3 +238,10 @@ data/
 *.nc
 *.nc.gz
 .DS_Store
+
+# Dagster
+.dagster/
+dagster_home/
+
+# dbt (local user id)
+dbt/.user.yml
